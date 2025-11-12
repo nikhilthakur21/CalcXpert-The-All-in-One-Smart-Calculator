@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalcXpert</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(360deg, #a9dbfe, #ffffff);
+        }
+
+        #sec1 {
+            min-height: 75vh;
+            background: linear-gradient(360deg, #e3f2fd, #ffffff);
+
+            h1 {
+                margin-top: 20px;
+            }
+        }
+
+        .forcss {
+            min-height: 75vh;
+            background: linear-gradient(360deg, #a1d4f8, #ffffff) !important;
+            box-shadow: 0 4px 8px rgba(128, 128, 128, 0.5) !important;
+
+            h1 {
+                margin-top: 40px !important;
+            }
+
+        }
+
+        .hover-scale-simple {
+            transition: transform 0.25s ease-in-out;
+            font-size: 1.3rem;
+            padding: 10px;
+        }
+
+        .hover-scale-simple:hover {
+            transform: scale(1.2);
+            border: 2px solid orange;
+        }
+
+        .hover-orange-glow {
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 0 0 rgba(255, 152, 0, 0);
+        }
+
+        .hover-orange-glow:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(255, 152, 0, 0.6), 0 0 0px rgba(255, 152, 0, 0.4);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom border-3 border-warning  ">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#"> <i class="bi bi-calculator text-info-emphasis"></i> <span
+                        class="text-info-emphasis fw-bold"> CalcXpert</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText"
+                    aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse " id="navbarText">
+                    <!-- <ul class="navbar-nav ms-auto ">
+                        <li class="nav-item ">
+                            <a class="nav-link text-info-emphasis" href="#">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-info-emphasis" href="#">Features</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-info-emphasis" href="#">About</a>
+                        </li>
+                    </ul> -->
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section>
+
+        <div class="container text-center">
+            <div class="row m-3">
+                <div class="col-md-4 ">
+                    <button type="button" id="ao"
+                        class="btn btn-outline border border-warning w-75 mt-2 hover-orange-glow ">
+                        <i class="bi bi-plus-slash-minus"></i> Arithmetic operations</button>
+                </div>
+                <div class="col-md-4 ">
+                    <button type="button" id="gc"
+                        class="btn btn-outline border border-warning w-75 mt-2 hover-orange-glow ">
+                        <i class="bi bi-rulers"></i> Geometric calculations</button>
+                </div>
+                <div class="col-md-4 ">
+                    <button type="button" id="uc"
+                        class="btn btn-outline border border-warning w-75 mt-2 hover-orange-glow ">
+                        <i class="bi bi-arrow-left-right"></i> Unit conversions</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section id="sec1" class="border border-warning rounded m-3 forcss">
+
+        <h1 class="text-center text-info-emphasis "> <i
+                class="bi bi-plus-slash-minus border-bottom border-secondary "></i> Arithmetic operations</h1>
+
+        <div class="col-md-12 mt-4 ">
+
+            <div class="sinfo p-2 d-flex flex-wrap justify-content-center gap-5 text-dark ">
+                <span id="add-btn" class="btn btn-outline-secondary  hover-scale-simple  ">+ Addition</span>
+                <span id="sub-btn" class="btn btn-outline-secondary hover-scale-simple ">- Subtraction</span>
+                <span id="mul-btn" class="btn btn-outline-secondary hover-scale-simple">* Multiplication</span>
+                <span id="div-btn" class="btn btn-outline-secondary hover-scale-simple">/ Division</span>
+                <span id="per-btn" class="btn btn-outline-secondary hover-scale-simple">% Percentage</span>
+            </div>
+
+        </div>
+
+        <div id="a-cal">
+            <div class="d-flex justify-content-center  my-5">
+                <div class="text-center border  rounded my-1  mx-auto d-inline-block text-center  pe-5 pt-2 ps-5">
+                    <h3 class="text-info mb-3">Select an operation to perform calculations !</h3>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class=" border border-secondary rounded border-warning m-3 geo-section forcss ">
+
+        <h1 class="text-center text-info-emphasis"><i class="bi bi-rulers"></i> Geometric calculations</h1>
+
+        <div class=" col-md-12 mt-4   ">
+
+            <div class="sinfo p-2 d-flex flex-wrap justify-content-center gap-5 text-dark ">
+                <span id="squ" class="btn btn-outline-secondary hover-scale-simple">
+                    <i class="bi bi-square"></i> Square</span>
+                <span id="rec" class="btn btn-outline-secondary hover-scale-simple">
+                    <i class="bi bi-file"></i> Rectangle</span>
+                <span id="cir" class="btn btn-outline-secondary hover-scale-simple">
+                    <i class="bi bi-circle"></i> Circle</span>
+                <span id="tri" class="btn btn-outline-secondary hover-scale-simple">
+                    <i class="bi bi-triangle"></i> Triangle </span>
+                <span id="hex" class="btn btn-outline-secondary hover-scale-simple">
+                    <i class="bi bi-hexagon"></i> Hexagon</span>
+            </div>
+
+        </div>
+
+        <div id="g-cal">
+            <div class="d-flex justify-content-center  my-5">
+                <div class="text-center border  rounded my-1  mx-auto d-inline-block text-center  pe-5 pt-2 ps-5">
+                    <h3 class="text-info mb-3">Select an operation to perform calculations !</h3>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class=" border border-secondary rounded border-warning unit-section m-3  forcss  ">
+
+        <h1 class="text-center text-info-emphasis"><i class="bi bi-arrow-left-right"></i> Unit conversions</h1>
+
+        <div class=" col-md-12 mt-4   ">
+
+            <div class="sinfo p-2 d-flex flex-wrap justify-content-center gap-5 text-dark ">
+                <span id="lc" class="btn btn-outline-secondary hover-scale-simple">
+                    <i class="bi bi-rulers"></i> Length Conversion
+                </span>
+                <span id="wc" class="btn btn-outline-secondary hover-scale-simple">
+                    <i class="bi bi-basket2"></i> Weight (Mass) Conversion
+                </span>
+                <span id="tempc" class="btn btn-outline-secondary hover-scale-simple">
+                    <i class="bi bi-thermometer-half"></i> Temperature Conversion
+                </span>
+
+
+            </div>
+
+        </div>
+
+        <div id="u-cal">
+            <div class="d-flex justify-content-center  my-5">
+                <div class="text-center border  rounded my-1  mx-auto d-inline-block text-center  pe-5 pt-2 ps-5">
+                    <h3 class="text-info mb-3">Select an operation to perform calculations !</h3>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+
+    <!---------------------------------------------------------------------------------------------------->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <!---------------------------------------------------------------------------------------------------->
+
+    <script>
+
+        // Arithmetic operations
+
+        document.getElementById("add-btn").addEventListener("click", () => {
+
+            document.getElementById("a-cal").innerHTML = `
+
+                <div class="d-flex justify-content-center  my-2">
+                <div  class="text-center border border-warning rounded my-1   mx-auto d-inline-block text-center  pe-5 pt-3 ps-5">
+                    <h3 class="text-info mb-3">Calculate Sum</h3>
+                    <input type="number" id="num1" class="form-control mt-3 " placeholder="Enter first number">
+                    <input type="number" id="num2" class="form-control mt-3 " placeholder="Enter second number">
+                    <button id="calc-sum" class="btn btn-outline-primary mt-4 ">Calculate Sum</button>
+                    <h2 id="res" class="mt-4 text-center text-primary"></h2>
+                </div>
+                </div>
+
+            `;
+
+            document.getElementById("calc-sum").addEventListener("click", () => {
+
+                const num1 = parseFloat(document.getElementById("num1").value);
+                const num2 = parseFloat(document.getElementById("num2").value);
+                const sum = num1 + num2;
+                document.getElementById("res").innerHTML = "Addition is: " + sum;
+            });
+
+        });
+
+        // ..............
+
+        document.getElementById("sub-btn").addEventListener("click", () => {
+
+            document.getElementById("a-cal").innerHTML = `
+                <div class="d-flex justify-content-center my-2">
+                <div class="text-center border border-warning rounded my-1  mx-auto d-inline-block text-center pe-5 pt-3 ps-5">
+                    <h3 class="text-info mb-3">Calculate Difference</h3>
+                    <input type="number" id="num1" class="form-control  mt-3" placeholder="Enter first number">
+                    <input type="number" id="num2" class="form-control  mt-3" placeholder="Enter second number">
+                    <button id="calc-sub" class="btn btn-outline-primary mt-4 ">Calculate Difference</button>
+                    <h2 id="res-sub" class="mt-4 text-center text-primary"></h2>
+                </div>
+                </div>
+
+            `;
+
+            document.getElementById("calc-sub").addEventListener("click", () => {
+
+                const num1 = parseFloat(document.getElementById("num1").value);
+                const num2 = parseFloat(document.getElementById("num2").value);
+                const difference = num1 - num2;
+                document.getElementById("res-sub").innerHTML = "Subtraction is: " + difference;
+            });
+        });
+
+        document.getElementById("mul-btn").addEventListener("click", () => {
+
+            document.getElementById("a-cal").innerHTML = `
+
+                <div class="d-flex justify-content-center my-2">
+                <div class="text-center border border-warning rounded my-1  mx-auto d-inline-block text-center pe-5 pt-3 ps-5">
+                    <h3 class="text-info mb-3">Calculate Product</h3>
+                    <input type="number" id="num1" class="form-control  mt-3" placeholder="Enter first number">
+                    <input type="number" id="num2" class="form-control  mt-3" placeholder="Enter second number">
+                    <button id="calc-mul" class="btn btn-outline-primary mt-4 ">Calculate Product</button>
+                    <h2 id="res-mul" class="mt-4 text-center text-primary"></h2>
+                </div>
+                </div>
+
+            `;
+
+            document.getElementById("calc-mul").addEventListener("click", () => {
+
+                const num1 = parseFloat(document.getElementById("num1").value);
+                const num2 = parseFloat(document.getElementById("num2").value);
+                const product = num1 * num2;
+                document.getElementById("res-mul").innerHTML = "Multiplication is: " + product;
+            });
+        });
+
+        document.getElementById("div-btn").addEventListener("click", () => {
+
+            document.getElementById("a-cal").innerHTML = `
+
+                <div class="d-flex justify-content-center my-2">
+                <div class="text-center border border-warning rounded my-1  mx-auto d-inline-block text-center pe-5 pt-3 ps-5">
+                    <h3 class="text-info mb-3">Calculate Quotient</h3>
+                    <input type="number" id="num1" class="form-control  mt-3" placeholder="Enter first number">
+                    <input type="number" id="num2" class="form-control  mt-3" placeholder="Enter second number">
+                    <button id="calc-div" class="btn btn-outline-primary mt-4 ">Calculate Quotient</button>
+                    <h2 id="res-div" class="mt-4 text-center text-primary"></h2>
+                </div>
+                </div>
+
+            `;
+
+            document.getElementById("calc-div").addEventListener("click", () => {
+
+                const num1 = parseFloat(document.getElementById("num1").value);
+                const num2 = parseFloat(document.getElementById("num2").value);
+                if (num2 === 0) {
+                    document.getElementById("res-div").innerHTML = "Error: Division by zero is not allowed.";
+                } else {
+                    const quotient = num1 / num2;
+                    document.getElementById("res-div").innerHTML = "Division is: " + quotient;
+                }
+            });
+        });
+
+        document.getElementById("per-btn").addEventListener("click", () => {
+
+            document.getElementById("a-cal").innerHTML = `
+
+                <div class="d-flex justify-content-center my-2">
+                <div class="text-center border border-warning rounded my-1  mx-auto d-inline-block text-center pe-5 pt-3 ps-5">
+                    <h3 class="text-info mb-3">Calculate Percentage</h3>
+                    <input type="number" id="num1" class="form-control  mt-3" placeholder="Enter total number">
+                    <input type="number" id="num2" class="form-control  mt-3" placeholder="Enter part number">
+                    <button id="calc-per" class="btn btn-outline-primary mt-4 ">Calculate Percentage</button>
+                    <h2 id="res-per" class="mt-4 text-center text-primary"></h2>
+                </div>
+                </div>
+
+            `;
+
+            document.getElementById("calc-per").addEventListener("click", () => {
+
+                const num1 = parseFloat(document.getElementById("num1").value);
+                const num2 = parseFloat(document.getElementById("num2").value);
+                if (num1 === 0) {
+                    document.getElementById("res-per").innerHTML = "Error: Total number cannot be zero.";
+                } else {
+                    const percentage = (num2 / num1) * 100;
+                    document.getElementById("res-per").innerHTML = "Percentage is: " + percentage.toFixed(2) + "%";
+                }
+            });
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // Geometric calculations
+
+        document.getElementById("squ").addEventListener("click", () => {
+
+            document.getElementById("g-cal").innerHTML = `
+
+                <div class="d-flex justify-content-center my-2">
+                <div class="text-center border border-warning rounded my-1  mx-auto d-inline-block text-center pe-5 pt-3 ps-5">
+                    <h3 class="text-info mb-3">Calculate Area Of Square</h3>
+                    <input type="number" id="side" class="form-control  mt-3" placeholder="Enter side length">
+                        <button id="calc-area" class="btn btn-outline-primary mt-4 ">Calculate Area</button>
+                        <h2 id="ress" class="mt-4 text-center text-primary"></h2>
+                    </div>
+                </div>
+
+            `;
+            document.getElementById("calc-area").addEventListener("click", () => {
+
+                const side = parseFloat(document.getElementById("side").value);
+                const area = side * side;
+                document.getElementById("ress").innerHTML = "Area Of Square Is: " + area;
+            });
+        });
+
+        document.getElementById("rec").addEventListener("click", () => {
+
+            document.getElementById("g-cal").innerHTML =
+
+                `
+                <div class="d-flex justify-content-center my-2">
+                <div class="text-center border border-warning rounded my-1  mx-auto d-inline-block text-center pe-5 pt-3 ps-5">
+                    <h3 class="text-info mb-3">Calculate Area Of Rectangle</h3>
+                <input type="number" id="length" class="form-control  mt-3" placeholder="Enter length">
+                    <input type="number" id="width" class="form-control  mt-3" placeholder="Enter width">
+                        <button id="calc-arearec" class="btn btn-outline-primary mt-4 ">Calculate Area</button>
+                        <h2 id="recarea" class="mt-4 text-center text-primary"></h2>
+                    </div>
+                    </div>`;
+
+            document.getElementById("calc-arearec").addEventListener("click", () => {
+
+                const length = parseFloat(document.getElementById("length").value);
+                const width = parseFloat(document.getElementById("width").value);
+                const area = length * width;
+                document.getElementById("recarea").innerHTML = "Area Of Rectangle Is: " + area;
+            });
+
+
+        });
+
+        document.getElementById("cir").addEventListener("click", () => {
+
+            document.getElementById("g-cal").innerHTML =
+
+                ` 
+            <div class="d-flex justify-content-center my-2">
+            <div class="text-center border border-warning rounded my-1  mx-auto d-inline-block text-center pe-5 pt-3 ps-5">
+                <h3 class="text-info mb-3">Calculate Area Of Circle</h3>
+            <input type="number" id="radius" class="form-control  mt-3" placeholder="Enter radius">
+            <button id="calc-areacir" class="btn btn-outline-primary mt-4 ">Calculate Area</button>
+            <h2 id="cirarea" class="mt-4 text-center text-primary"></h2>
+            </div>
+            </div>`;
+
+            document.getElementById("calc-areacir").addEventListener("click", () => {
+
+                const radius = parseFloat(document.getElementById("radius").value);
+                const area = Math.PI * radius * radius;
+                document.getElementById("cirarea").innerHTML = "Area Of Circle Is: " + area.toFixed(2);
+            });
+
+        });
+
+        document.getElementById("tri").addEventListener("click", () => {
+
+            document.getElementById("g-cal").innerHTML =
+
+                ` 
+            <div class="d-flex justify-content-center my-2">
+            <div class="text-center border border-warning rounded my-1  mx-auto d-inline-block text-center pe-5 pt-3 ps-5">
+                <h3 class="text-info mb-3">Calculate Triarea</h3>
+            <input type="number" id="base" class="form-control  mt-3" placeholder="Enter base">
+            <input type="number" id="height" class="form-control  mt-3" placeholder="Enter height">
+            <button id="calc-areatri" class="btn btn-outline-primary mt-4 ">Calculate Area</button>
+            <h2 id="triarea" class="mt-4 text-center text-primary"></h2>
+            </div>
+            </div>`;
+
+            document.getElementById("calc-areatri").addEventListener("click", () => {
+
+                const base = parseFloat(document.getElementById("base").value);
+                const height = parseFloat(document.getElementById("height").value);
+                const area = 0.5 * base * height;
+                document.getElementById("triarea").innerHTML = "Area Of Triangle Is: " + area;
+            });
+
+        });
+
+        document.getElementById("hex").addEventListener("click", () => {
+
+            document.getElementById("g-cal").innerHTML =
+
+                ` 
+            <div class="d-flex justify-content-center my-2">
+            <div class="text-center border border-warning rounded my-1  mx-auto d-inline-block text-center pe-5 pt-3 ps-5">
+                <h3 class="text-info mb-3">Calculate Hexarea</h3>
+            <input type="number" id="sidehex" class="form-control  mt-3" placeholder="Enter side length">
+            <button id="calc-areahex" class="btn btn-outline-primary mt-4 ">Calculate Area</button>
+            <h2 id="hexarea" class="mt-4 text-center text-primary"></h2>
+            </div>
+            </div>`;
+
+            document.getElementById("calc-areahex").addEventListener("click", () => {
+
+                const sidehex = parseFloat(document.getElementById("sidehex").value);
+                const area = (3 * Math.sqrt(3) / 2) * sidehex * sidehex;
+                document.getElementById("hexarea").innerHTML = "Area Of Hexagon Is: " + area.toFixed(2);
+            });
+
+        });
+
+        // unit conversions 
+
+
+        document.getElementById("wc").addEventListener("click", () => {
+
+            document.getElementById("u-cal").innerHTML = `
+            <div class="d-flex justify-content-center my-2">
+              <div class="text-center border border-warning rounded p-4">
+                <h3 class="text-info mb-3">Weight Conversion</h3>
+
+                <input type="number" id="kg" class="form-control mb-3" placeholder="Enter weight in kilograms">
+                <h2 id="kgResult" class="text-primary mb-4"></h2>
+
+                <input type="number" id="mg" class="form-control mb-3" placeholder="Enter weight in milligrams">
+                <h2 id="mgResult" class="text-primary mb-4"></h2>
+
+                <input type="number" id="ton" class="form-control mb-3" placeholder="Enter weight in tonnes">
+                <h2 id="tonResult" class="text-primary mb-4"></h2>
+              </div>
+            </div> `;
+
+            // Conversion logic
+            const kgInput = document.getElementById("kg");
+            const mgInput = document.getElementById("mg");
+            const tonInput = document.getElementById("ton");
+
+            kgInput.addEventListener("input", () => {
+                const kg = parseFloat(kgInput.value);
+
+                mgInput.value = kg * 1000000;
+                tonInput.value = kg / 1000;
+                document.getElementById("kgResult").textContent = `${kg} kg = ${mgInput.value} mg = ${tonInput.value} tonnes`;
+            });
+
+            mgInput.addEventListener("input", () => {
+                const mg = parseFloat(mgInput.value);
+
+                kgInput.value = mg / 1_000_000;
+                tonInput.value = mg / 1_000_000_000;
+                document.getElementById("mgResult").textContent = `${mg} mg = ${kgInput.value} kg = ${tonInput.value} tonnes`;
+            });
+
+            tonInput.addEventListener("input", () => {
+                const ton = parseFloat(tonInput.value);
+
+                kgInput.value = ton * 1000;
+                mgInput.value = ton * 1_000_000_000;
+                document.getElementById("tonResult").textContent = `${ton} tonnes = ${kgInput.value} kg = ${mgInput.value} mg`;
+            });
+        });
+
+        document.getElementById("lc").addEventListener("click", () => {
+
+            document.getElementById("u-cal").innerHTML = `
+
+                <div class="d-flex justify-content-center my-2">
+                <div class="text-center border border-warning rounded my-1  mx-auto d-inline-block text-center pe-5 pt-3 ps-5">
+                     <h3 class="text-info mb-3">Length Conversion</h3>
+                    <input type="number" id="meters" class="form-control  mt-3" placeholder="Enter length in meters">
+                    <h2 id="metersResult" class="mt-4 text-center text-primary"></h2>
+                    <input type="number" id="kilometers" class="form-control  mt-3" placeholder="Enter length in kilometers">
+                    <h2 id="kilometersResult" class="mt-4 text-center text-primary"></h2>
+                  
+                    <h2 id="milesResult" class="mt-4 text-center text-primary"></h2>
+                </div>
+                </div>
+
+            `;
+
+            document.getElementById("meters").addEventListener("input", () => {
+                const meters = parseFloat(document.getElementById("meters").value);
+                const kilometers = meters / 1000;
+                const miles = meters / 1609.34;
+                document.getElementById("metersResult").innerHTML = `${meters} meters = ${kilometers.toFixed(4)} kilometers`;
+            });
+
+            document.getElementById("kilometers").addEventListener("input", () => {
+                const kilometers = parseFloat(document.getElementById("kilometers").value);
+                const meters = kilometers * 1000;
+                const miles = kilometers / 1.60934;
+                document.getElementById("kilometersResult").innerHTML = `${kilometers} kilometers = ${meters.toFixed(2)} meters`;
+            });
+        });
+
+        document.getElementById("tempc").addEventListener("click", () => {
+
+            document.getElementById("u-cal").innerHTML = `
+
+                <div class="d-flex justify-content-center my-2">
+                <div class="text-center border border-warning rounded my-1  mx-auto d-inline-block text-center pe-5 pt-3 ps-5">
+                     <h3 class="text-info mb-3">Temperature Conversion</h3>
+                    
+                    <input type="number" id="celsius" class="form-control  mt-3" placeholder="Enter temperature in Celsius">
+                    <h2 id="celsiusResult" class="mt-4 text-center text-primary"></h2>
+                    <input type="number" id="fahrenheit" class="form-control  mt-3" placeholder="Enter temperature in Fahrenheit">
+                    <h2 id="fahrenheitResult" class="mt-4 text-center text-primary"></h2>
+                </div>
+                </div>
+
+            `;
+
+            document.getElementById("celsius").addEventListener("input", () => {
+                const celsius = parseFloat(document.getElementById("celsius").value);
+                const fahrenheit = (celsius * 9 / 5) + 32;
+                document.getElementById("celsiusResult").innerHTML = `${celsius} °C = ${fahrenheit.toFixed(2)} °F`;
+            });
+
+            document.getElementById("fahrenheit").addEventListener("input", () => {
+                const fahrenheit = parseFloat(document.getElementById("fahrenheit").value);
+                const celsius = (fahrenheit - 32) * 5 / 9;
+                document.getElementById("fahrenheitResult").innerHTML = `${fahrenheit} °F = ${celsius.toFixed(2)} °C`;
+            });
+        });
+
+
+
+
+        // Section toggle logic
+
+        const sec1 = document.getElementById("sec1");
+        const geo = document.querySelector(".geo-section");
+        const unit = document.querySelector(".unit-section");
+
+        // Arithmetic button click
+        document.getElementById("ao").onclick = () => {
+            sec1.style.display = "block";
+            geo.style.display = "none";
+            unit.style.display = "none";
+        };
+
+        // Geometric button click
+        document.getElementById("gc").onclick = () => {
+            geo.style.display = "block";
+            sec1.style.display = "none";
+            unit.style.display = "none";
+        };
+
+        // Unit Conversion button click
+        document.getElementById("uc").onclick = () => {
+            unit.style.display = "block";
+            sec1.style.display = "none";
+            geo.style.display = "none";
+        };
+
+    </script>
+    <script>
+        AOS.init();
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+
+</html>
